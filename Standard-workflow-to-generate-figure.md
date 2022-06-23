@@ -1,8 +1,9 @@
-# Standard CellTrek workflow to generate relevant figures 
-
-## Step1 : Define Objects (snRNA, ST, and CellTrek) to use
+## Standard CellTrek workflow to generate relevant figures 
+- Update: 6/22/2022 
+### Step1 : Define Objects (snRNA, ST, and CellTrek) to use
 - Select objects
 ``` R
+### Step1 : Define Objects (snRNA, ST, and CellTrek) to use
 sn_use  = sn_akimale
 ST_use  = ST_akimale
 celltrek_use = celltrek_list[[sample]]
@@ -10,8 +11,9 @@ graph_use = graph_list[[sample]]
 obj_use = plt_info_akimale
 ```
 
-## Step2 : Define which cell type to target, and Generate plot obj
+### Step2 : Define which cell type to target, and Generate plot obj
 ``` R
+### Step2 : Define which cell type to target, and Generate plot obj
 sample = '20210129-AKI3M'
 cell_type_plt = 'Immune'
 km_use = 3
@@ -26,38 +28,52 @@ plt_info_akimale = PrepareSpatialPlotObject(celltrek_use,
                                             palette = col_cell_type, celltype_highlight = cell_type_plt, n_order = 1)
 ```
 
-## Step 3 Make ST and snRNA Dimplot
+### Step 3 Make ST and snRNA Dimplot
 - ST + snPLOT
 ``` R
+### Step 3 Make ST and snRNA Dimplot
 p_sn_dim = DimPlot(sn_use, group.by = 'cell_type_Abbr', label = T) + 
     scale_color_manual(values = obj_use$Palettes$palette_celltype) + theme(aspect.ratio = 1)
 SpatialDimPlot(ST_use, group.by = 'seurat_clusters')|p_sn_dim
 SpatialDimPlot(ST_use, group.by = 'seurat_clusters', alpha = 0) + NoLegend()|SpatialDimPlot(ST_use, group.by = 'seurat_clusters')
 ``` 
-## Step 4: CellTrek Overall
+![image](https://user-images.githubusercontent.com/54045654/175329227-ba90b683-2894-492b-8f28-56dbfb3b3cc5.png)
+![image](https://user-images.githubusercontent.com/54045654/175329301-83f47d55-5ebd-4423-a2b5-253b4070a714.png)
+
+
+### Step 4: CellTrek Overall
 - CellTrek: OVERALL
 
 ``` R
+### Step 4: CellTrek Overall
 p_allpt = MakeDelaunayGraphPlot(obj_use, show_all_points = T)
 p_allpt_noedge = MakeDelaunayGraphPlot(obj_use, show_all_points = T, show_edge = F)
 p_allpt_noedge|p_allpt
 ```
+![image](https://user-images.githubusercontent.com/54045654/175329434-2ff39539-33f7-4563-afcf-10da8d2f0d6e.png)
 
-## Step 5: CellTrek Neighborhood Spatial Distribution
+
+### Step 5: CellTrek Neighborhood Spatial Distribution
 - Delaunry with neighbor
 - Make Delauney Plots - Show Neighbor
 ```R
+### Step 5: CellTrek Neighborhood Spatial Distribution
 options(repr.plot.width = 20, repr.plot.height = 10) # used in Jupyter notebook
 p0 = MakeDelaunayGraphPlot(obj_use) 
 p1 = p0 %>% AddClusterHighlight(obj_use)
 (p0|p1)
 ```
-## Step 6: CellTrek Neighborhood Profile
-## Make Delauney And Profile Plot
+![image](https://user-images.githubusercontent.com/54045654/175329472-b7ec3641-0933-490d-897a-11988e0cd74f.png)
+
+### Step 6: CellTrek Neighborhood Profile
+- Make Delauney And Profile Plot
 ``` R
+### Step 6: CellTrek Neighborhood Profile
 options(repr.plot.width = 20, repr.plot.height = 10)
 p0 = MakeDelaunayGraphPlot(obj_use) 
 p1 = p0 %>% AddClusterHighlight(obj_use, stroke = 0.8, pt_size = 3)
 MakeNeighborProfilePlotV2(plot_info_obj = obj_use)| p1
 ```
-## Step 7: Heatmap
+![image](https://user-images.githubusercontent.com/54045654/175329521-30434ce1-441e-400e-b014-69b1856387ec.png)
+
+### Step 7: Heatmap

@@ -28,7 +28,7 @@ obj_use = plt_info_akimale
 ```
 
 ### Step 3 Make ST and snRNA Dimplot
-- ST + snPLOT
+- ST + snPLOT, just a way to quickly visualize original data
 ``` R
 ### Step 3 Make ST and snRNA Dimplot
 p_sn_dim = DimPlot(sn_use, group.by = 'cell_type_Abbr', label = T) + 

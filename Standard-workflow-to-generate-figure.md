@@ -8,7 +8,6 @@ sn_use  = sn_akimale
 ST_use  = ST_akimale
 celltrek_use = celltrek_list[[sample]]
 graph_use = graph_list[[sample]]
-obj_use = plt_info_akimale
 ```
 
 ### Step2 : Define which cell type to target, and Generate plot obj
@@ -25,6 +24,7 @@ plt_info_akimale = PrepareSpatialPlotObject(celltrek_use,
                                             palette_cluster = palette_use_cluster,
                                             cell_column = cell_column,
                                             palette = col_cell_type, celltype_highlight = cell_type_plt, n_order = 1)
+obj_use = plt_info_akimale
 ```
 
 ### Step 3 Make ST and snRNA Dimplot

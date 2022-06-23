@@ -14,10 +14,9 @@ obj_use = plt_info_akimale
 ### Step2 : Define which cell type to target, and Generate plot obj
 ``` R
 ### Step2 : Define which cell type to target, and Generate plot obj
-sample = '20210129-AKI3M'
-cell_type_plt = 'Immune'
-km_use = 3
-palette_use_cluster = MakeClusterPalette(k = km_use, celltype = cell_type_plt)
+cell_type_plt = 'Immune' # Target cell type
+km_use = 3 # k for kmeans clustering used for Neighborhood-celltype-based clustering
+palette_use_cluster = MakeClusterPalette(k = km_use, celltype = cell_type_plt) # palette for the kmeans cluster
 
 #### Make PLOT OBJ
 plt_info_akimale = PrepareSpatialPlotObject(celltrek_use, 

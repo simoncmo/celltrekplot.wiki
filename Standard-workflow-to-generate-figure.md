@@ -83,3 +83,4 @@ p = GetExpressionData(obj_use, sn_use, cell_type = cell_type_plt) %>%
         MakeClusterHeatmap()
 p
 ```
+![image](https://user-images.githubusercontent.com/54045654/175464276-a4e2e9ff-684f-4b21-9727-e50b2c3b5b71.png)

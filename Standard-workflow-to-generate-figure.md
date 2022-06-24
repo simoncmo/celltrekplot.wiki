@@ -68,11 +68,18 @@ p1 = p0 %>% AddClusterHighlight(obj_use)
 - Make Delauney And Profile Plot
 ``` R
 ### Step 6: CellTrek Neighborhood Profile
-options(repr.plot.width = 20, repr.plot.height = 10)
+options(repr.plot.width = 20, repr.plot.height = 10) # used in Jupyter notebook
 p0 = MakeDelaunayGraphPlot(obj_use) 
 p1 = p0 %>% AddClusterHighlight(obj_use, stroke = 0.8, pt_size = 3)
 MakeNeighborProfilePlotV2(plot_info_obj = obj_use)| p1
 ```
 ![image](https://user-images.githubusercontent.com/54045654/175329521-30434ce1-441e-400e-b014-69b1856387ec.png)
 
-### Step 7: Heatmap
+### Step 7: Heatmap - Neighborhood Cluster Top Variable Genes 
+```
+options(repr.plot.width = 10, rerp.plot.height = 5) # used in Jupyter notebook
+p = GetExpressionData(obj_use, sn_use, cell_type = cell_type_plt) %>% 
+        GetTopGeneMatrix() %>% 
+        MakeClusterHeatmap()
+p
+```

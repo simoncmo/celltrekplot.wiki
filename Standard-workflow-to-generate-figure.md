@@ -16,6 +16,7 @@ graph_use = graph_list[[sample]]
 cell_type_plt = 'Immune' # Target cell type
 km_use = 3 # k for kmeans clustering used for Neighborhood-celltype-based clustering
 palette_use_cluster = MakeClusterPalette(k = km_use, celltype = cell_type_plt) # palette for the kmeans cluster
+cell_column = 'cell_type_Abbr'
 
 #### Make PLOT OBJ
 plt_info_akimale = PrepareSpatialPlotObject(celltrek_use, 
@@ -89,6 +90,7 @@ p
 # 1. Select Data
 sample = '20210129-AKI3M'
 cell_type_plt = 'Havcr1+Krt20+'
+cell_column = 'cell_type_Abbr'
 km_use = 3
 palette_use_cluster = MakeClusterPalette(k = km_use, celltype = cell_type_plt)
 

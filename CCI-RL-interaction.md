@@ -33,6 +33,11 @@ p_ct_neighbor_profile = MakeNeighborProfilePlotV2(plot_info_obj = plot_obj_snonl
 
 ![image](https://user-images.githubusercontent.com/54045654/176988375-21257b0d-1b3c-4023-a667-1fdcec4e81f5.png)
 ## R-L interactions 
+
+
+Note: R-L score is the multiplication of Cell1-Receptor expression * Cell2-Ligand expression 
+
+(Or could be Cell2-Receptor expression * Cell1-Ligand expression depends on `direction` parameter)
 ```R
 # 0a. preprocess
 ## sn keep only cell in CellTrek

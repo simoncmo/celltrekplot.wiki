@@ -1,4 +1,5 @@
 ## Edge based plot
+- Refer to standard workflow to get the `plot_obj`
 ### 1. Color Edge by cell type
 - `EdgePlotByCell` in `/Graph/function_CellTrek_graph_edge.r`
 ```R
